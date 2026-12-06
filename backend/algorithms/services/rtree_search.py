@@ -24,9 +24,13 @@ class RTreeSearch:
             time.perf_counter() - start_time
         ) * 1000
 
-    def search(self, longitude_min, longitude_max,
-               latitude_min, latitude_max):
-
+    def search(
+        self,
+        longitude_min,
+        longitude_max,
+        latitude_min,
+        latitude_max
+    ):
         start_time = time.perf_counter()
 
         candidates = list(
@@ -41,10 +45,8 @@ class RTreeSearch:
         )
 
         results = []
-        records_examined = 0
 
         for i in candidates:
-            records_examined += 1
             prop = self.properties[i]
 
             if (
@@ -61,7 +63,7 @@ class RTreeSearch:
             "algorithm": "R-tree",
             "results": results,
             "result_count": len(results),
-            "records_examined": records_examined,
+            "records_examined": len(candidates),
             "execution_time_ms": round(execution_time_ms, 4),
             "construction_time_ms": round(
                 self.construction_time_ms, 4
