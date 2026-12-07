@@ -21,8 +21,8 @@ class Property(models.Model):
 
     price = models.DecimalField(max_digits=15, decimal_places=2)
 
-    latitude = models.FloatField()
-    longitude = models.FloatField()
+    latitude = models.FloatField(null=True, blank=True)
+    longitude = models.FloatField(null=True, blank=True)
 
     city = models.CharField(max_length=100)
     address = models.TextField()

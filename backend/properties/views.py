@@ -31,15 +31,26 @@ class PropertySearchAPI(APIView):
 
             properties = list(Property.objects.all().values())
 
-            records = [
-                {
+            records = []
+            for prop in properties:
+                # PST and linear queries need longitude and price. R-tree also
+                # needs latitude. Ignore records that cannot satisfy the
+                # selected query instead of failing the entire request on null
+                # coordinates.
+                if prop["longitude"] is None:
+                    continue
+                if algorithm == "rtree" and prop["latitude"] is None:
+                    continue
+
+                records.append({
                     **prop,
                     "price": float(prop["price"]),
                     "longitude": float(prop["longitude"]),
-                    "latitude": float(prop["latitude"]),
-                }
-                for prop in properties
-            ]
+                    "latitude": (
+                        float(prop["latitude"])
+                        if prop["latitude"] is not None else None
+                    ),
+                })
 
             if algorithm == "linear":
                 result = linear_search(

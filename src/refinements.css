@@ -1,0 +1,3 @@
+.availability-note{display:flex;align-items:flex-start;gap:6px;border-top:1px solid #edf0f3;padding-top:10px;margin-top:8px;font-size:8px;line-height:1.5;color:#8997a1}
+.availability-note svg{flex:none;color:#8aa2b6;margin-top:1px}
+.select-label select:disabled{background:#f7f9fa;color:#98a3ac;cursor:not-allowed}
