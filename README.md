@@ -1,12 +1,19 @@
+
 # SpatialEstate
 
 ### Intelligent Real Estate Search Through Spatial Indexing
 
-\<p align="center">   \<strong>Search smarter. Index faster. Explore property data spatially.\</strong> \</p>
+**Search smarter. Index faster. Explore property data spatially.**
 
-\<p align="center">   \<a href="[https://github.com/Sowmya07484/spatialestate](https://github.com/Sowmya07484/spatialestate)">\<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository">\</a>   \<a href="[https://github.com/Sowmya07484/spatialestate/issues](https://github.com/Sowmya07484/spatialestate/issues)">\<img src="[https://img.shields.io/badge/Report-Issue-red?style=for-the-badge&logo=github](https://img.shields.io/badge/Report-Issue-red?style=for-the-badge\&logo=github)" alt="Report Issue">\</a>   \<a href="[https://github.com/Sowmya07484/spatialestate/stargazers](https://github.com/Sowmya07484/spatialestate/stargazers)">\<img src="[https://img.shields.io/github/stars/Sowmya07484/spatialestate?style=for-the-badge&logo=github&color=yellow](https://img.shields.io/github/stars/Sowmya07484/spatialestate?style=for-the-badge\&logo=github\&color=yellow)" alt="GitHub Stars">\</a> \</p>
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Sowmya07484/spatialestate)
+[![Issues](https://img.shields.io/badge/Report-Issue-red?style=for-the-badge&logo=github)](https://github.com/Sowmya07484/spatialestate/issues)
+[![Stars](https://img.shields.io/github/stars/Sowmya07484/spatialestate?style=for-the-badge&logo=github&color=yellow)](https://github.com/Sowmya07484/spatialestate/stargazers)
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square\&logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django](https://img.shields.io/badge/Django-092E20?style=flat-square\&logo=django)" alt="Django">   \<img src="[https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-61DAFB?style=flat-square\&logo=react\&logoColor=black)" alt="React">   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=flat-square\&logo=vite\&logoColor=white)" alt="Vite">   \<img src="[https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square\&logo=leaflet)" alt="Leaflet"> \</p>
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet)
 
 ---
 
@@ -28,27 +35,13 @@ The core research focus is applying Priority Search Trees to three-sided range q
 - **Interactive Maps** — Visualize geocoded property locations.
 - **REST API** — Access property data and search functionality through Django.
 
-## Application Preview
-
-Add your actual screenshots to a `screenshots` folder and use these paths:
-
-| Dashboard | Spatial Search |
-| --------- | -------------- |
-|           |                |
-
-| Algorithm Benchmark | Property Explorer |
-| ------------------- | ----------------- |
-|                     |                   |
-
 ## How It Works
 
-SpatialEstate compares three approaches to property searching.
-
-| Algorithm            | Approach                               | Purpose                          |
-| -------------------- | -------------------------------------- | -------------------------------- |
-| Linear Search        | Sequential record scanning             | Baseline comparison              |
-| Priority Search Tree | Longitude ordering with price priority | Three-sided range queries        |
-| R-tree               | Multidimensional spatial indexing      | Geographic bounding-box searches |
+| Algorithm | Approach | Purpose |
+|---|---|---|
+| Linear Search | Sequential record scanning | Baseline comparison |
+| Priority Search Tree | Longitude ordering with price priority | Three-sided range queries |
+| R-tree | Multidimensional spatial indexing | Geographic bounding-box searches |
 
 ### Priority Search Tree — Core Research Focus
 
@@ -56,42 +49,37 @@ The PST combines a search-tree ordering on longitude with a priority ordering on
 
 The implemented query identifies properties satisfying:
 
-[
-x\_{\min} \leq longitude \leq x\_{\max}
-]
+- `longitude_min <= longitude <= longitude_max`
+- `price >= minimum_price`
 
-[
-price \geq minimum_price
-]
-
-For a balanced PST supporting this classical three-sided query, the theoretical reporting bound is (O(\log n+k)), where (k) is the number of reported properties. Actual performance depends on implementation and workload.
+For a balanced PST supporting this classical three-sided query, the theoretical reporting bound is **O(log n + k)**, where `k` is the number of reported properties. Actual performance depends on implementation and workload.
 
 ## Benchmark Results
 
 Observed local measurements from the current implementation:
 
-| Algorithm            | Results | Nodes / Records Examined | Execution Time |
-| -------------------- | ------: | -----------------------: | -------------: |
-| Linear Search        |   1,685 |                    3,362 |   0.94–1.11 ms |
-| Priority Search Tree |   1,685 |                    1,935 |   1.13–1.34 ms |
-| R-tree               |   1,547 |                    1,547 |        1.69 ms |
+| Algorithm | Results | Nodes / Records Examined | Execution Time |
+|---|---:|---:|---:|
+| Linear Search | 1,685 | 3,362 | 0.94–1.11 ms |
+| Priority Search Tree | 1,685 | 1,935 | 1.13–1.34 ms |
+| R-tree | 1,547 | 1,547 | 1.69 ms |
 
 **Index Construction**
 
-| Index                | Construction Time |
-| -------------------- | ----------------: |
-| Priority Search Tree |          40.99 ms |
-| R-tree               |         107.04 ms |
+| Index | Construction Time |
+|---|---:|
+| Priority Search Tree | 40.99 ms |
+| R-tree | 107.04 ms |
 
 *Measurements are from local runs and may vary by environment. The R-tree uses latitude/longitude bounds, while Linear Search and PST use longitude and minimum-price constraints. Their result sets are not directly comparable.*
 
 ## Dataset
 
-| Metric                      | Count |
-| --------------------------- | ----: |
-| Total property records      | 3,663 |
-| Records with coordinates    | 3,362 |
-| Records without coordinates |   301 |
+| Metric | Count |
+|---|---:|
+| Total property records | 3,663 |
+| Records with coordinates | 3,362 |
+| Records without coordinates | 301 |
 
 Spatial searches exclude records without valid geographic coordinates.
 
@@ -99,16 +87,16 @@ Spatial searches exclude records without valid geographic coordinates.
 
 ## Tech Stack
 
-| Layer                       | Technologies              |
-| --------------------------- | ------------------------- |
-| Frontend                    | React, Vite, Tailwind CSS |
-| Mapping                     | Leaflet                   |
-| Backend                     | Python, Django            |
-| API                         | Django REST Framework     |
-| Data Processing             | Pandas, NumPy             |
-| Spatial Indexing            | R-tree                    |
-| Local Database              | SQLite                    |
-| Planned Production Database | PostgreSQL                |
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Mapping | Leaflet |
+| Backend | Python, Django |
+| API | Django REST Framework |
+| Data Processing | Pandas, NumPy |
+| Spatial Indexing | R-tree |
+| Local Database | SQLite |
+| Planned Production Database | PostgreSQL |
 
 ## Architecture
 
@@ -183,10 +171,10 @@ Frontend: `http://localhost:5173/`
 
 Base URL: `http://127.0.0.1:8000/api`
 
-| Method | Endpoint              | Description                |
-| ------ | --------------------- | -------------------------- |
-| GET    | `/properties/`        | Retrieve properties        |
-| GET    | `/properties/search/` | Execute algorithmic search |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/properties/` | Retrieve properties |
+| GET | `/properties/search/` | Execute algorithmic search |
 
 **Example PST Query**
 
@@ -217,14 +205,9 @@ Computer Science and Engineering
 
 Research interests: Spatial Data Structures, Algorithms, Geospatial Computing, and Backend Development.
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/Sowmya07484](https://github.com/Sowmya07484)">\<img src="[https://img.shields.io/badge/GitHub-Sowmya07484-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Sowmya07484-181717?style=for-the-badge\&logo=github)" alt="GitHub">\</a>
-&#x20; \<a href="[https://linkedin.com/in/n-v-sowmya/](https://linkedin.com/in/n-v-sowmya/)">\<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin)" alt="LinkedIn">\</a>
-\</p>
+[![GitHub](https://img.shields.io/badge/GitHub-Sowmya07484-181717?style=for-the-badge&logo=github)](https://github.com/Sowmya07484)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/n-v-sowmya/)
 
 ---
 
-\<p align="center">
-&#x20; \<strong>SpatialEstate\</strong>\<br>
-&#x20; \<em>Explore. Index. Compare. Discover.\</em>
-\</p>
+**SpatialEstate** — Explore. Index. Compare. Discover.
