@@ -209,3 +209,18 @@ Computer Science and Engineering
 ---
 
 **SpatialEstate** — Explore. Index. Compare. Discover.
+
+## Screenshots
+
+### Dashboard
+![SpatialEstate Dashboard](screenshots/dashboard.png)
+
+### Spatial Search — Priority Search Tree
+![Spatial Search](screenshots/spatial-search.png)
+
+### Algorithm Benchmark
+![Algorithm Benchmark](screenshots/benchmark.png)
+
+### Property Explorer
+![Property Explorer](screenshots/property-explorer.png)
+
