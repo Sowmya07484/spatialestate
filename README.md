@@ -203,14 +203,6 @@ GET /api/properties/search/?algorithm=rtree&longitude_min=78.3&longitude_max=78.
 - Expand spatial query capabilities.
 - Complete production deployment with persistent database hosting.
 
-## Author
-
-**N. V. Sowmya**
-
-Computer Science and Engineering
-
-[![GitHub](https://img.shields.io/badge/GitHub-Sowmya07484-181717?style=for-the-badge&logo=github)](https://github.com/Sowmya07484)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/n-v-sowmya/)
 
 ---
 
