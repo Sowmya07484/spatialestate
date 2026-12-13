@@ -332,13 +332,3 @@ http://localhost:5173/
 - Improve index reuse and query efficiency.
 
 ---
-
-<p align="center">
-
-### EXPLORE. INDEX. COMPARE. DISCOVER.
-
-**SpatialEstate**
-
-*Applying spatial data structures to real-world property discovery.*
-
-</p>
