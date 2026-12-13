@@ -1,4 +1,9 @@
-# SpatialEstate
+
+</p>
+
+<p align="center">
+  <img src="assets/spatialestate-hero.png" alt="SpatialEstate" width="100%">
+</p>
 
 <p align="center">
 
@@ -6,11 +11,6 @@
 
 *Explore. Index. Compare. Discover.*
 
-</p>
-
-<p align="center">
-  <img src="assets/spatialestate-hero.png" alt="SpatialEstate" width="100%">
-</p>
 
 <p align="center">
 
