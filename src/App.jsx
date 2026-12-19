@@ -27,6 +27,7 @@ function App() {
     : <LoginPage onExplore={() => setDemoMode(true)} />
 }
 
+
 function LoginPage({ onExplore }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -36,38 +37,144 @@ function LoginPage({ onExplore }) {
 
   function submit(event) {
     event.preventDefault()
-    setNotice('Authentication is not configured for this research demo. No credentials were sent or stored.')
+    onExplore()
   }
 
   return <main className="login-page">
-    <div className="login-atmosphere" aria-hidden="true"><span className="login-orb orb-one"/><span className="login-orb orb-two"/><span className="login-grid-glow"/></div>
+    <div className="login-atmosphere" aria-hidden="true">
+      <span className="login-orb orb-one"/>
+      <span className="login-orb orb-two"/>
+      <span className="login-grid-glow"/>
+    </div>
+
     <section className="login-story">
-      <header className="login-brand"><SpatialEstateLogo size={40}/></header>
-      <div className="story-copy"><div className="login-eyebrow"><i/> SPATIAL RESEARCH PLATFORM</div><h1>Discover space.<br/><em>Understand value.</em></h1><p>Intelligent property discovery, grounded in geography. Explore the structures that reveal how place and price intersect.</p></div>
+      <header className="login-brand">
+        <SpatialEstateLogo size={40}/>
+      </header>
+      <div className="story-copy">
+        <div className="login-eyebrow"><i/> SPATIAL RESEARCH PLATFORM</div>
+        <h1>Discover space.<br/><em>Understand value.</em></h1>
+        <p>
+          Intelligent property discovery, grounded in geography.
+          Explore the structures that reveal how place and price intersect.
+        </p>
+      </div>
       <SpatialArtwork/>
-      <div className="story-footer"><span>HYDERABAD, INDIA</span><span className="footer-rule"/><span>17.3850° N&nbsp;&nbsp; 78.4867° E</span></div>
+      <div className="story-footer">
+        <span>HYDERABAD, INDIA</span>
+        <span className="footer-rule"/>
+        <span>17.3850° N&nbsp;&nbsp; 78.4867° E</span>
+      </div>
     </section>
+
     <section className="login-side">
-      <div className="login-panel-wrap"><div className="login-panel-light"/><div className="login-panel">
-        <div className="panel-index">01 <span>/ ACCESS</span></div>
-        <div className="login-heading"><h2>Welcome back</h2><p>Sign in to your SpatialEstate workspace.</p></div>
-        <form className="login-form" onSubmit={submit}>
-          <label className="login-label" htmlFor="login-email">Email address</label>
-          <div className="login-input-wrap"><Mail size={17}/><input id="login-email" type="email" autoComplete="email" placeholder="you@university.edu" value={email} onChange={e=>setEmail(e.target.value)} required/></div>
-          <div className="password-label-row"><label className="login-label" htmlFor="login-password">Password</label><button type="button" className="login-text-link" onClick={()=>setNotice('Password recovery is not configured for this research demo.')}>Forgot password?</button></div>
-          <div className="login-input-wrap"><LockKeyhole size={17}/><input id="login-password" type={visible?'text':'password'} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" className="password-toggle" aria-label={visible?'Hide password':'Show password'} onClick={()=>setVisible(v=>!v)}>{visible?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>
-          <label className="remember-row"><input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)}/><span className="custom-check"><Check size={12}/></span><span>Remember me</span></label>
-          <button type="submit" className="login-submit">Sign In <ArrowRight size={17}/></button>
-          {notice&&<div className="login-notice" role="status">{notice}</div>}
-        </form>
-        <div className="login-divider"><span/></div>
-        <div className="demo-access"><span className="demo-orb"><Compass size={16}/></span><div><strong>Just exploring?</strong><p>Open the live research dashboard in demo mode.</p></div><button aria-label="Enter demo workspace" onClick={onExplore}><ArrowRight size={17}/></button></div>
-        <div className="login-disclosure"><span className="disclosure-dot"/> Authentication is not enabled. Sign-in fields are for presentation only.</div>
-      </div></div>
-      <footer className="login-side-footer"><span>© SPATIALESTATE RESEARCH</span><span>PRIVACY&nbsp;&nbsp; · &nbsp;&nbsp;TERMS</span></footer>
+      <div className="login-panel-wrap">
+        <div className="login-panel-light"/>
+        <div className="login-panel">
+          <div className="panel-index">01 <span>/ ACCESS</span></div>
+
+          <div className="login-heading">
+            <h2>Welcome back</h2>
+            <p>Sign in to your SpatialEstate workspace.</p>
+          </div>
+
+          <form className="login-form" onSubmit={submit}>
+            <label className="login-label" htmlFor="login-email">
+              Email address
+            </label>
+
+            <div className="login-input-wrap">
+              <Mail size={17}/>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@university.edu"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="password-label-row">
+              <label className="login-label" htmlFor="login-password">
+                Password
+              </label>
+              <button
+                type="button"
+                className="login-text-link"
+                onClick={() => setNotice('Password recovery is not configured for this research demo.')}
+              >
+                Forgot password?
+              </button>
+            </div>
+
+            <div className="login-input-wrap">
+              <LockKeyhole size={17}/>
+              <input
+                id="login-password"
+                type={visible ? 'text' : 'password'}
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                aria-label={visible ? 'Hide password' : 'Show password'}
+                onClick={() => setVisible(v => !v)}
+              >
+                {visible ? <EyeOff size={17}/> : <Eye size={17}/>}
+              </button>
+            </div>
+
+            <label className="remember-row">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={e => setRemember(e.target.checked)}
+              />
+              <span className="custom-check"><Check size={12}/></span>
+              <span>Remember me</span>
+            </label>
+
+            <button type="submit" className="login-submit">
+              Sign In <ArrowRight size={17}/>
+            </button>
+
+            {notice && <div className="login-notice" role="status">{notice}</div>}
+          </form>
+
+          <div className="login-divider"><span/></div>
+
+          <div className="demo-access">
+            <span className="demo-orb"><Compass size={16}/></span>
+            <div>
+              <strong>Just exploring?</strong>
+              <p>Open the live research dashboard in demo mode.</p>
+            </div>
+            <button aria-label="Enter demo workspace" onClick={onExplore}>
+              <ArrowRight size={17}/>
+            </button>
+          </div>
+
+          <div className="login-disclosure">
+            <span className="disclosure-dot"/>
+            Demo Mode — No authentication required.
+          </div>
+        </div>
+      </div>
+
+      <footer className="login-side-footer">
+        <span>© SPATIALESTATE RESEARCH</span>
+        <span>PRIVACY&nbsp;&nbsp; · &nbsp;&nbsp;TERMS</span>
+      </footer>
     </section>
   </main>
 }
+
 
 function SpatialArtwork() {
   return <div className="spatial-art" aria-hidden="true">
