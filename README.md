@@ -1,4 +1,3 @@
-
 </p>
 
 <p align="center">
@@ -11,6 +10,7 @@
 
 *Explore. Index. Compare. Discover.*
 
+</p>
 
 <p align="center">
 
@@ -27,7 +27,7 @@
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
 </p>
 
@@ -35,211 +35,164 @@
 
 ## 01 / PROJECT OVERVIEW
 
-**SpatialEstate** is a geospatial real-estate search and algorithm benchmarking platform that explores how spatial data structures can improve property discovery.
+**SpatialEstate** is a geospatial real-estate discovery and algorithm benchmarking platform built around a practical research question: how do different data structures support range queries over property data?
 
-It implements and compares three search approaches:
+It implements three search approaches:
 
-- Linear Search
-- Priority Search Tree (PST)
-- R-tree
+- **Linear Search** — sequential baseline.
+- **Priority Search Tree (PST)** — three-sided range searching over longitude and minimum price.
+- **R-tree** — two-dimensional geographic range searching over longitude and latitude.
 
-The primary research focus is applying Priority Search Trees to three-sided range queries involving geographic coordinates and property prices.
-
-The application combines algorithmic searching, property data exploration, interactive maps, and performance benchmarking in one platform.
-
----
+The platform brings together property exploration, interactive maps, spatial queries, and live algorithm measurements.
 
 ## 02 / THE PROBLEM
 
-Traditional property discovery often relies on filtering records sequentially or using general-purpose geographic searches.
+Property discovery often combines multiple constraints: where a property is located and whether its price falls within a desired range. A sequential scan is straightforward, but its cost grows with the number of records.
 
-As datasets grow, selecting suitable search strategies becomes increasingly important.
-
-SpatialEstate explores this problem through:
-
-- Spatial indexing for geographic property searches.
-- Price-based range queries.
-- Comparison of indexed and sequential search approaches.
-- Measurement of query execution and index construction costs.
+SpatialEstate explores how indexing strategies can support these queries and makes their trade-offs inspectable through a working application.
 
 ## 03 / APPLICATION PREVIEW
 
 ### Dashboard
 
-Explore property statistics and dataset coverage.
+Explore property statistics, listing distribution, and geographic coverage.
 
 ![SpatialEstate Dashboard](screenshots/dashboard.png)
 
 ### Spatial Property Search
 
-Explore geographic property results using spatial search.
+Run range queries and inspect matching properties on an interactive map.
 
 ![Spatial Search](screenshots/spatial-search.png)
 
 ### Algorithm Benchmarking
 
-Examine execution time, visited nodes, and index construction measurements.
+Compare execution measurements, index construction time, and search work returned by the API.
 
 ![Algorithm Benchmark](screenshots/benchmark.png)
 
 ### Property Explorer
 
-Browse individual property records.
+Browse, filter, and sort individual property records.
 
 ![Property Explorer](screenshots/property-explorer.png)
-
----
 
 ## 04 / CORE FEATURES
 
 | Feature | Description |
 |---|---|
-| Interactive Dashboard | Property statistics and dataset overview |
-| Spatial Search | Geographic and price-based property filtering |
-| Algorithm Selection | Linear Search, PST, and R-tree |
-| Benchmarking | Execution time and search metrics |
-| Interactive Maps | Geographic visualization of properties |
-| Property Explorer | Individual property record exploration |
-| REST API | Backend access through Django REST Framework |
-
----
+| Dashboard | Property statistics and dataset overview |
+| Property Explorer | Search, filter, sort, and browse listings |
+| Spatial Search | Run geographic and price-based queries |
+| Algorithm Selection | Choose Linear Search, PST, or R-tree |
+| Benchmarking | Inspect execution, construction, and work metrics |
+| Interactive Maps | Visualize geocoded properties and query results |
+| REST API | Access property records and algorithmic search through Django REST Framework |
 
 ## 05 / ALGORITHM ENGINE
 
-SpatialEstate implements three search approaches to explore different indexing strategies.
-
 ### A. Linear Search
 
-Sequentially examines property records and checks whether each record satisfies the longitude and minimum-price conditions.
+Scans the property records and checks each record against the longitude interval and minimum-price condition. It serves as the sequential baseline and does not require index construction.
 
-**Purpose:** Establish a baseline for search performance.
+### B. Priority Search Tree
 
-### B. Priority Search Tree (PST)
+The primary research component. A Priority Search Tree combines search-tree ordering on one dimension with heap-style priority ordering on another.
 
-The primary research component.
-
-A Priority Search Tree combines search-tree ordering on one dimension with priority ordering on another.
-
-SpatialEstate uses it for a three-sided query:
+SpatialEstate uses the PST for a three-sided query:
 
 ```text
 longitude_min <= longitude <= longitude_max
-
 price >= minimum_price
 ```
 
-For a balanced PST supporting the classical three-sided reporting problem, the theoretical query complexity is:
+For a balanced PST supporting the classical three-sided reporting problem, the theoretical query complexity is **O(log n + k)**, where:
 
-**O(log n + k)**
+- `n` is the number of indexed records.
+- `k` is the number of reported results.
 
-Where:
-
-- `n` = number of indexed records.
-- `k` = number of reported results.
-
-Actual performance depends on implementation and workload.
+Actual performance depends on the implementation, dataset, and workload.
 
 ### C. R-tree
 
-An R-tree organizes spatial objects using bounding regions.
+An R-tree organizes spatial objects using bounding regions. SpatialEstate uses it for two-dimensional geographic range queries over longitude and latitude.
 
-It supports geographic bounding-box searches using latitude and longitude constraints.
+### Workload distinction
 
-### Algorithm Comparison
-
-| Algorithm | Search Strategy | Role |
+| Algorithm | Query dimensions | Role |
 |---|---|---|
-| Linear Search | Sequential scanning | Baseline |
-| Priority Search Tree | Longitude ordering + price priority | Three-sided range searching |
-| R-tree | Multidimensional spatial indexing | Geographic range searching |
+| Linear Search | Longitude + minimum price | Sequential baseline |
+| Priority Search Tree | Longitude + minimum price | Three-sided range query |
+| R-tree | Longitude + latitude | Geographic rectangle query |
 
----
+These are different query workloads. Their result counts and timings should not be interpreted as a direct like-for-like performance comparison.
 
-## 06 / PERFORMANCE BENCHMARKS
+## 06 / LIVE BENCHMARKING
 
-Observed local measurements from the current implementation.
+The Algorithm Benchmark page sends requests to the deployed API and displays the measurements returned for the selected workload.
 
-### Query Performance
+It reports:
 
-| Algorithm | Results | Nodes / Records Examined | Execution Time |
-|---|---:|---:|---:|
-| Linear Search | 1,685 | 3,362 | 0.94–1.11 ms |
-| Priority Search Tree | 1,685 | 1,935 | 1.13–1.34 ms |
-| R-tree | 1,547 | 1,547 | 1.69 ms |
+- **Execution time** — time spent in the algorithm search operation.
+- **Index construction time** — build time returned for indexed algorithms.
+- **Work performed** — records examined or PST nodes visited.
+- **Result count** — number of records returned by the query.
 
-### Index Construction
+The current benchmark runs the three algorithm requests sequentially. Measurements can vary with server load and request conditions.
 
-| Index | Construction Time |
-|---|---:|
-| Priority Search Tree | 40.99 ms |
-| R-tree | 107.04 ms |
-
-**Benchmark interpretation:** These measurements come from local runs and may vary across environments. The R-tree uses latitude/longitude bounding-box constraints, whereas Linear Search and PST use longitude and minimum-price constraints. Their result sets are not directly comparable.
-
----
+**Important methodology note:** Linear Search and PST use longitude plus a minimum-price predicate. R-tree uses a longitude–latitude rectangle. Because the predicates differ, the benchmark is useful for inspecting each implementation but does not establish a controlled head-to-head speed ranking. Index construction and query execution are reported separately; database retrieval and API serialization are outside the algorithm execution measurement.
 
 ## 07 / DATASET
 
-The application works with a Hyderabad real-estate dataset.
+The application works with a Hyderabad real-estate dataset served by the Django properties API.
 
-| Metric | Records |
-|---|---:|
-| Total property records | 3,663 |
-| Records with coordinates | 3,362 |
-| Records without coordinates | 301 |
+The dataset currently contains approximately **3,663 property records**, with approximately **3,362 records containing coordinate pairs**. The live Dataset page reports the values observed from the API response.
 
-Spatial searches exclude records without valid geographic coordinates.
-
-**Geographic precision:** Coordinates are locality-level approximations, not exact property locations.
-
----
+**Geographic precision:** Coordinates are locality-level approximations, not verified property-level locations. Records without complete coordinates are excluded from geographic queries.
 
 ## 08 / SYSTEM ARCHITECTURE
 
-The frontend communicates with the Django backend through REST APIs. The backend processes property data and executes the selected search approach.
+The React frontend communicates with the Django REST API. The backend retrieves property data and executes the selected search implementation.
 
 ```text
-              REACT + VITE
-                   |
-                REST API
-                   |
-             DJANGO BACKEND
-                   |
-              SEARCH ENGINE
-                   |
-        +----------+----------+
-        |          |          |
-      LINEAR      PST       R-TREE
-      SEARCH     INDEX      INDEX
-        |          |          |
-        +----------+----------+
-                   |
-              PROPERTY DATA
-                   |
-              SEARCH RESULTS
-                   |
-             DASHBOARD + MAP
+             REACT + VITE
+                  |
+               REST API
+                  |
+            DJANGO BACKEND
+                  |
+             SEARCH ENGINE
+                  |
+       +----------+----------+
+       |          |          |
+     LINEAR      PST       R-TREE
+     SEARCH     INDEX      INDEX
+       |          |          |
+       +----------+----------+
+                  |
+             PROPERTY DATA
+                  |
+            SEARCH RESULTS
+                  |
+           DASHBOARD + MAP
 ```
-
----
 
 ## 09 / TECHNOLOGY STACK
 
 | Layer | Technologies |
 |---|---|
-| Frontend | React, Vite, Tailwind CSS |
-| Mapping | Leaflet |
+| Frontend | React, Vite |
+| Mapping | Leaflet, React Leaflet |
+| Visualization | Recharts |
 | Backend | Python, Django |
 | API | Django REST Framework |
-| Data Processing | Pandas, NumPy |
-| Spatial Indexing | Priority Search Tree, R-tree |
-| Local Database | SQLite |
-
----
+| Data processing | Pandas, NumPy |
+| Spatial indexing | Priority Search Tree, R-tree |
+| Database | SQLite for local development; database URL configuration supports PostgreSQL deployments |
 
 ## 10 / API REFERENCE
 
-**Base URL**
+**Local base URL**
 
 ```text
 http://127.0.0.1:8000/api
@@ -248,21 +201,21 @@ http://127.0.0.1:8000/api
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/properties/` | Retrieve property records |
-| GET | `/properties/search/` | Execute algorithmic search |
+| GET | `/properties/search/` | Execute an algorithmic spatial query |
 
-### Example: Priority Search Tree
+### Priority Search Tree example
 
 ```http
 GET /api/properties/search/?algorithm=pst&longitude_min=78.3&longitude_max=78.6&min_price=5000000
 ```
 
-### Example: R-tree
+### R-tree example
 
 ```http
-GET /api/properties/search/?algorithm=rtree&longitude_min=78.3&longitude_max=78.6&latitude_min=17.3&latitude_max=17.5&min_price=5000000
+GET /api/properties/search/?algorithm=rtree&longitude_min=78.3&longitude_max=78.6&latitude_min=17.3&latitude_max=17.5&min_price=0
 ```
 
----
+The API currently expects the `min_price` parameter for each algorithm; R-tree does not use it as a geographic predicate.
 
 ## 11 / LOCAL SETUP
 
@@ -272,63 +225,49 @@ GET /api/properties/search/?algorithm=rtree&longitude_min=78.3&longitude_max=78.
 - Node.js and npm
 - Git
 
-### Step 1 — Clone the Repository
+### Step 1 — Clone the repository
 
 ```bash
 git clone https://github.com/Sowmya07484/spatialestate.git
-
 cd spatialestate
 ```
 
-### Step 2 — Backend Setup
+### Step 2 — Backend setup
 
 ```bash
 cd backend
-
 python3.12 -m venv venv
-
 source venv/bin/activate
-
 pip install -r requirements.txt
-
 python manage.py migrate
-
 python manage.py runserver
 ```
 
-Backend:
+Backend: `http://127.0.0.1:8000/`
 
-```text
-http://127.0.0.1:8000/
-```
+### Step 3 — Frontend setup
 
-### Step 3 — Frontend Setup
-
-Open another terminal in the project root.
+Open another terminal in the project root:
 
 ```bash
 npm install
-
 npm run dev
 ```
 
-Frontend:
+Frontend: `http://localhost:5173/`
 
-```text
-http://localhost:5173/
-```
+Configure the frontend API base URL using the environment variable documented in `.env.example`. Migrations create the database schema; the property dataset must also be imported to reproduce the populated application.
 
-**Note:** Migrations create the database schema. The populated property dataset must also be imported to reproduce the current application data.
-
----
-
-## 12 / LIMITATIONS & FUTURE SCOPE
+## 12 / LIMITATIONS & FUTURE WORK
 
 - Improve geographic coordinate precision.
-- Evaluate algorithms using equivalent query workloads.
-- Benchmark larger property datasets.
-- Measure memory consumption and repeated-query performance.
-- Expand spatial query capabilities.
-- Improve index reuse and query efficiency.
+- Evaluate all algorithms with equivalent query predicates.
+- Benchmark larger datasets and repeated query workloads.
+- Measure memory usage and index reuse across requests.
+- Expand supported spatial query types.
 
 ---
+
+<p align="center">
+  Built as a research-oriented exploration of spatial data structures and property discovery.
+</p>
