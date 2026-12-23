@@ -2,14 +2,28 @@
 import csv
 from pathlib import Path
 from decimal import Decimal
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
 from properties.models import Property
 
 
 class Command(BaseCommand):
     help = "Import Hyderabad house price dataset"
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--force", action="store_true",
+            help="Import even if properties already exist (creates duplicates).",
+        )
+
+    @transaction.atomic
     def handle(self, *args, **options):
+        if Property.objects.exists() and not options["force"]:
+            raise CommandError(
+                "Properties already exist; importing again would duplicate them. "
+                "Use --force to import anyway."
+            )
+
         csv_path = (
             Path(__file__).resolve().parents[3]
             / "data" / "raw" / "Hyderbad_House_price.csv"

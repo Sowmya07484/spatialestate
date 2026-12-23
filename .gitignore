@@ -6,3 +6,19 @@ dist/
 *.log
 __pycache__/
 .DS_Store
+
+# Python environments and caches
+venv/
+.venv/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django generated files
+backend/staticfiles/
+*.sqlite3
+backend/config/settings.backup.py
+
+# Build caches
+.vite/
