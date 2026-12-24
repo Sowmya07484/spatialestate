@@ -1,17 +1,16 @@
-
-import math
-
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.generics import ListAPIView
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from algorithms.services.benchmark import benchmark
+from algorithms.services.linear_search import linear_search
+from algorithms.services.pst import PrioritySearchTree
+from algorithms.services.rtree_search import RTreeSearch
 
 from .models import Property
+from .search import load_search_records, parse_iterations, parse_query
 from .serializers import PropertySerializer
-
-from algorithms.services.linear_search import linear_search
-from algorithms.services.rtree_search import RTreeSearch
-from algorithms.services.pst import PrioritySearchTree
 
 
 class PropertyListAPI(ListAPIView):
@@ -19,84 +18,36 @@ class PropertyListAPI(ListAPIView):
     serializer_class = PropertySerializer
 
 
-ALGORITHMS = ("linear", "pst", "rtree")
-
-
-def number_param(params, name):
-    """Read a required, finite numeric query parameter."""
-    raw = params.get(name, "").strip()
-    if not raw:
-        raise ValueError(f"{name} is required.")
-    try:
-        value = float(raw)
-    except ValueError:
-        raise ValueError(f"{name} must be a number.") from None
-    if not math.isfinite(value):
-        raise ValueError(f"{name} must be a finite number.")
-    return value
-
-
-def range_params(params, prefix):
-    low = number_param(params, f"{prefix}_min")
-    high = number_param(params, f"{prefix}_max")
-    if low > high:
-        raise ValueError(f"{prefix}_min cannot be greater than {prefix}_max.")
-    return low, high
-
-
-def finite_or_none(value):
-    if value is None or not math.isfinite(value):
-        return None
-    return float(value)
-
-
 class PropertySearchAPI(APIView):
     def get(self, request):
-        params = request.query_params
-        algorithm = params.get("algorithm", "").strip().lower()
-
-        # Validate everything before touching the database.
+        algorithm = request.query_params.get("algorithm", "").strip().lower()
         try:
-            if algorithm not in ALGORITHMS:
-                raise ValueError("Choose linear, pst or rtree.")
-            longitude_min, longitude_max = range_params(params, "longitude")
-            min_price = number_param(params, "min_price")
-            if algorithm == "rtree":
-                latitude_min, latitude_max = range_params(params, "latitude")
+            query = parse_query(request.query_params, algorithm)
         except ValueError as error:
-            return Response(
-                {"error": str(error)},
-                status=status.HTTP_400_BAD_REQUEST
-            )
+            return Response({"error": str(error)}, status=status.HTTP_400_BAD_REQUEST)
 
-        records = []
-        for prop in Property.objects.all().values():
-            # PST and linear queries need longitude and price. R-tree also
-            # needs latitude. Skip records that cannot satisfy the query.
-            longitude = finite_or_none(prop["longitude"])
-            latitude = finite_or_none(prop["latitude"])
-            if longitude is None or (algorithm == "rtree" and latitude is None):
-                continue
-
-            records.append({
-                **prop,
-                "price": float(prop["price"]),
-                "longitude": longitude,
-                "latitude": latitude,
-            })
-
+        records = load_search_records(require_latitude=algorithm == "rtree")
         if algorithm == "linear":
-            result = linear_search(
-                records, longitude_min, longitude_max, min_price
-            )
+            result = linear_search(records, **query)
         elif algorithm == "pst":
-            result = PrioritySearchTree(records).search(
-                longitude_min, longitude_max, min_price
-            )
+            result = PrioritySearchTree(records).search(**query)
         else:
+            # R-tree uses a spatial rectangle and does not apply min_price.
             result = RTreeSearch(records).search(
-                longitude_min, longitude_max,
-                latitude_min, latitude_max
+                query["longitude_min"], query["longitude_max"],
+                query["latitude_min"], query["latitude_max"],
             )
-
         return Response(result)
+
+
+class PropertyBenchmarkAPI(APIView):
+    def get(self, request):
+        try:
+            query = parse_query(request.query_params, "rtree")
+            iterations = parse_iterations(request.query_params)
+        except ValueError as error:
+            return Response({"error": str(error)}, status=status.HTTP_400_BAD_REQUEST)
+
+        dataset_size = Property.objects.count()
+        records = load_search_records()
+        return Response(benchmark(records, query, iterations, dataset_size))

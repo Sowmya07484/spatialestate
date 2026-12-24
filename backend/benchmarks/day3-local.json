@@ -1,0 +1,79 @@
+{
+  "dataset_size": 3663,
+  "longitude_eligible": 3362,
+  "spatial_eligible": 3362,
+  "iterations": 9,
+  "warmup_iterations": 1,
+  "query": {
+    "longitude_min": 78.3,
+    "longitude_max": 78.6,
+    "min_price": 5000000.0,
+    "latitude_min": 17.3,
+    "latitude_max": 17.5
+  },
+  "measurements": {
+    "linear": {
+      "workload": "longitude_price",
+      "index_construction_ms": null,
+      "median_execution_ms": 0.5239,
+      "execution_samples_ms": [
+        0.6413,
+        0.6283,
+        0.5239,
+        0.5019,
+        0.4894,
+        0.4891,
+        0.5338,
+        0.5145,
+        0.5702
+      ],
+      "result_count": 1685,
+      "records_examined": 3362,
+      "nodes_visited": null
+    },
+    "pst": {
+      "workload": "longitude_price",
+      "index_construction_ms": 36.7811,
+      "median_execution_ms": 1.0679,
+      "execution_samples_ms": [
+        0.9974,
+        0.9291,
+        0.9386,
+        1.1271,
+        1.2144,
+        1.1146,
+        1.4463,
+        1.0679,
+        0.9499
+      ],
+      "result_count": 1685,
+      "records_examined": null,
+      "nodes_visited": 1935
+    },
+    "rtree": {
+      "workload": "longitude_latitude",
+      "index_construction_ms": 126.7274,
+      "median_execution_ms": 1.3046,
+      "execution_samples_ms": [
+        1.4998,
+        1.3139,
+        1.3046,
+        1.195,
+        1.0558,
+        1.1259,
+        1.3195,
+        1.4254,
+        1.2048
+      ],
+      "result_count": 1547,
+      "records_examined": 1547,
+      "nodes_visited": null
+    }
+  },
+  "linear_pst_same_results": true,
+  "workload_note": "Linear and PST use longitude and minimum price. R-tree uses longitude and latitude only. Their timings and result sets are not directly comparable.",
+  "memory": {
+    "measured": false,
+    "reason": "Python allocation tracing does not capture native R-tree memory reliably."
+  }
+}
