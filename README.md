@@ -138,9 +138,9 @@ It reports:
 - **Work performed** — records examined or PST nodes visited.
 - **Result count** — number of records returned by the query.
 
-The current benchmark runs the three algorithm requests sequentially. Measurements can vary with server load and request conditions.
+Each algorithm is measured through repeated benchmark runs, with the median execution time used to reduce the influence of unusually fast or slow individual requests. The benchmark requests are executed sequentially to avoid overlapping measurements. Measurements can still vary with server load and request conditions.
 
-**Important methodology note:** Linear Search and PST use longitude plus a minimum-price predicate. R-tree uses a longitude–latitude rectangle. Because the predicates differ, the benchmark is useful for inspecting each implementation but does not establish a controlled head-to-head speed ranking. Index construction and query execution are reported separately; database retrieval and API serialization are outside the algorithm execution measurement.
+**Important methodology note:** Linear Search and PST use longitude plus a minimum-price predicate. R-tree uses a longitude–latitude rectangle. Because the predicates differ, the benchmark is useful for inspecting each implementation but does not establish a controlled head-to-head speed ranking. Index construction and query execution are reported separately; database retrieval and API serialization are outside the algorithm execution measurement. The reported median describes the measured algorithm workload, not end-to-end user-perceived API latency.
 
 ## 07 / DATASET
 
@@ -217,7 +217,18 @@ GET /api/properties/search/?algorithm=rtree&longitude_min=78.3&longitude_max=78.
 
 The API currently expects the `min_price` parameter for each algorithm; R-tree does not use it as a geographic predicate.
 
-## 11 / LOCAL SETUP
+## 11 / BACKEND VALIDATION & TESTING
+
+The backend includes request validation for spatial-search inputs so invalid query parameters can be handled before the search algorithms run. The property import workflow also includes duplicate-import protection.
+
+The backend test suite covers the property API and spatial-search behaviour. During the improvement work, the following checks were run successfully:
+
+- Django system check: `python manage.py check`
+- Backend tests: `python manage.py test properties` — 14 tests passed.
+
+These are recorded test results from the development environment; deployment behaviour and performance may differ by environment.
+
+## 12 / LOCAL SETUP
 
 ### Prerequisites
 
